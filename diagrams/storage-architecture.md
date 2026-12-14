@@ -1,5 +1,6 @@
-
 # Task Manager Storage Architecture
+
+This diagram shows the storage architecture of the Task Manager system.
 
 ```mermaid
 flowchart TD
@@ -10,7 +11,7 @@ flowchart TD
     E[MongoDB Database]
 
     A --> B
-    B -->|Check Cache| C
+    B --> C
 
     C -->|Cache Hit| F[Return Cached Data]
     C -->|Cache Miss| G[Application Reads Data]
@@ -21,7 +22,6 @@ flowchart TD
     D --> H[Users, Tasks and Projects]
     E --> I[Custom Fields and Project Settings]
 
-    D -->|Cache Update| C
-    E -->|Cache Update| C
-</mermaid>
+    D -.->|Cache Update| C
+    E -.->|Cache Update| C
 ```
