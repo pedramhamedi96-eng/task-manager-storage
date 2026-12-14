@@ -1,22 +1,27 @@
 
-# Task Manager Storage Architecture Diagram
-
-This diagram shows how the Task Manager application interacts with PostgreSQL, Redis, and MongoDB.
+# Task Manager Storage Architecture
 
 ```mermaid
 flowchart TD
     A[Task Manager Application]
+    B[Storage Layer]
+    C[Redis Cache]
+    D[PostgreSQL Database]
+    E[MongoDB Database]
 
-    A --> B[Storage Layer]
+    A --> B
+    B -->|Check Cache| C
 
-    B --> C[Redis Cache]
-    B --> D[PostgreSQL Database]
-    B --> E[MongoDB Database]
+    C -->|Cache Hit| F[Return Cached Data]
+    C -->|Cache Miss| G[Application Reads Data]
 
-    C --> F[Temporary and Frequently Accessed Data]
-    D --> G[Users, Tasks and Projects]
-    E --> H[Custom Fields and Flexible Data]
+    G -->|Core Data| D
+    G -->|Flexible Data| E
 
-    C -. Cache Miss .-> D
-    C -. Cache Miss .-> E
+    D --> H[Users, Tasks and Projects]
+    E --> I[Custom Fields and Project Settings]
+
+    D -->|Cache Update| C
+    E -->|Cache Update| C
+</mermaid>
 ```
